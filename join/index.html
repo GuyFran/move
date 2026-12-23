@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- Move invitation page. Source: site/ in move-fitness-core; published by the public repository GuyFran/move (tools/publish-site.mjs).
+     Opens move-family://join with the ids of the invitation. It stores and sends nothing; the app checks the invitation after Google sign-in. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Join your family · Move</title>
+<link rel="icon" href="../icon.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+  <img class="logo" src="../icon.svg" alt="Move">
+  <h1 id="title">You’re invited to move together</h1>
+  <p id="lead">Your family uses Move to exercise together, at every age.</p>
+  <a class="open" id="open" href="#">Open Move</a>
+  <p class="status" id="status" role="status"></p>
+  <section>
+    <h2 id="help">Nothing opened?</h2>
+    <ol>
+      <li id="s1">Open this link on the phone, tablet or PC where Move is installed. No app yet? Ask the grown-up who invited you.</li>
+      <li id="s2">In Move, choose the invitation button on the first screen.</li>
+      <li id="s3">Sign in with the Google account this invitation was sent to.</li>
+    </ol>
+  </section>
+  <p class="note" id="note">This page stores and sends nothing.</p>
+</main>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, fr = /^fr/i.test(navigator.language || '');
+  var T = fr ? {
+    doc: 'Rejoins ta famille · Move', title: 'Tu es invité à bouger en famille', lead: 'Ta famille utilise Move pour faire de l’exercice ensemble, à tout âge.', open: 'Ouvrir Move', opening: 'Ouverture de Move…', tap: 'Touche le bouton pour ouvrir Move.',
+    help: 'Rien ne s’ouvre ?', s1: 'Ouvre ce lien sur le téléphone, la tablette ou le PC où Move est installé. Pas encore l’application ? Demande à l’adulte qui t’a invité.', s2: 'Dans Move, choisis le bouton d’invitation sur le premier écran.', s3: 'Connecte-toi avec le compte Google qui a reçu cette invitation.',
+    note: 'Cette page n’enregistre et n’envoie rien.', bad: 'Ce lien est incomplet', badLead: 'Demande à la personne qui t’a invité de te renvoyer le lien.', without: 'Rejoindre sans le lien'
+  } : { opening: 'Opening Move…', tap: 'Tap the button to open Move.', bad: 'This link is incomplete', badLead: 'Ask the person who invited you to send the link again.', without: 'Join without the link' };
+  if (fr) { document.documentElement.lang = 'fr'; document.title = T.doc; ['title', 'lead', 'open', 'help', 's1', 's2', 's3', 'note'].forEach(function (k) { $(k).textContent = T[k]; }); }
+  // The ids travel in the fragment, which browsers never send to this site.
+  var q = new URLSearchParams(location.hash.slice(1) || location.search), ok = /^[A-Za-z0-9_-]{1,128}$/, f = q.get('f') || '', i = q.get('i') || '';
+  if (!ok.test(f) || !ok.test(i)) { $('title').textContent = T.bad; $('lead').textContent = T.badLead; $('help').textContent = T.without; $('open').hidden = $('status').hidden = $('s1').hidden = true; return; }
+  var ids = 'join?f=' + f + '&i=' + i;
+  // Chrome and Silk on Android want an intent address; every other system opens the app's own scheme.
+  $('open').href = /Android/i.test(navigator.userAgent) ? 'intent://' + ids + '#Intent;scheme=move-family;package=com.guyfran.move;end' : 'move-family://' + ids;
+  $('status').textContent = T.opening;
+  setTimeout(function () { location.href = $('open').href; }, 400);
+  setTimeout(function () { $('status').textContent = T.tap; }, 2500);
+})();
+</script>
+</body>
+</html>

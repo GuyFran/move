@@ -1,0 +1,20 @@
+/* Colours: design/tokens.json, light and dark. */
+@font-face { font-family: 'Bricolage Grotesque'; src: url('fonts/BricolageGrotesque-Variable-latin.ttf'); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: 'Figtree'; src: url('fonts/Figtree-Variable-latin.ttf'); font-weight: 300 900; font-display: swap; }
+:root { --bg: #FFF4E8; --card: #FFFFFF; --ink: #15201B; --sub: #4C5953; --line: #F1DCC6; --main: #1E6B5A; --on-main: #FFFFFF; --focus: #8A3A17; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0E1412; --card: #161E1B; --ink: #ECF1EE; --sub: #A6B3AD; --line: #2C3833; --main: #74D3BA; --on-main: #0E1412; --focus: #F5A27E; } }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; background: var(--bg); color: var(--ink); font: 400 16px/1.5 Figtree, system-ui, sans-serif; }
+main { width: 100%; max-width: 440px; padding: 32px 24px 24px; border-radius: 24px; background: var(--card); border: 1px solid var(--line); text-align: center; }
+.logo { display: block; width: 72px; height: 72px; margin: 0 auto 18px; }
+h1 { margin: 0 0 10px; font: 700 28px/1.15 'Bricolage Grotesque', system-ui, sans-serif; }
+p { margin: 0; color: var(--sub); }
+.open { display: flex; align-items: center; justify-content: center; min-height: 54px; margin: 24px 0 0; padding: 0 18px; border-radius: 10px; background: var(--main); color: var(--on-main); font-weight: 700; font-size: 17px; text-decoration: none; }
+.open:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.status { min-height: 24px; margin-top: 12px; font-size: 14px; }
+section { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line); text-align: left; }
+h2 { margin: 0 0 12px; font: 700 18px/1.2 'Bricolage Grotesque', system-ui, sans-serif; }
+ol { margin: 0; padding-left: 22px; color: var(--sub); }
+li { margin: 0 0 10px; padding-left: 4px; }
+.note { margin-top: 14px; font-size: 13px; }
+[hidden] { display: none !important; }
